@@ -1,0 +1,275 @@
+/* ============================================================
+   Project Horizon — design tokens
+   Tactile Glass / Fluent 3.0
+   ============================================================ */
+
+:root {
+  /* Typography */
+  --font-ui: 'Inter', 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+
+  /* Spacing — 4px base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 9px;
+  --radius-md: 13px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur-base: 210ms;
+  --dur-slow: 360ms;
+
+  /* Layout */
+  --statusbar-h: 38px;
+  --titlebar-h: 46px;
+  --dock-h: 64px;
+  --dock-gap: 14px;
+  --blur-glass: 24px;
+
+  /* Layer order */
+  --z-window: 10;
+  --z-statusbar: 55;
+  --z-dock: 60;
+  --z-launcher: 70;
+  --z-panel: 85;
+  --z-context: 95;
+  --z-toast: 110;
+  --z-boot: 200;
+  --z-lock: 210;
+
+  /* Accent — Prism Blue (dark values, overridden in light) */
+  --accent: #3b82f6;
+  --accent-strong: #2563eb;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --accent-softer: rgba(59, 130, 246, 0.09);
+  --accent-contrast: #ffffff;
+  --accent-glow: rgba(37, 99, 235, 0.38);
+
+  --teal: #14b8a6;
+  --amber: #f59e0b;
+  --crimson: #fb7185;
+  --violet: #a78bfa;
+  --success: #34d399;
+  --warning: #fbbf24;
+
+  /* Typography sizes */
+  --text-xs: 0.6875rem;
+  --text-sm: 0.75rem;
+  --text-base: 0.8125rem;
+  --text-md: 0.875rem;
+  --text-lg: 1rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.625rem;
+  --text-hero: 3.4rem;
+
+  --screen-dim: 0;
+}
+
+/* ---------- Dark theme (default) ---------- */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-base: #070a12;
+  --bg-deep: #050810;
+  --bg-elevated: #0d1420;
+  --bg-raised: #111a28;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #b9c6d8;
+  --text-tertiary: #93a4bb;
+  --text-inverse: #0b1220;
+
+  --border-subtle: rgba(148, 163, 184, 0.11);
+  --border-strong: rgba(148, 163, 184, 0.2);
+  --border-bright: rgba(148, 163, 184, 0.3);
+
+  --surface-1: rgba(20, 29, 44, 0.72);
+  --surface-2: rgba(29, 40, 58, 0.72);
+  --surface-3: rgba(41, 54, 75, 0.78);
+  --surface-solid: #131c2b;
+  --surface-hover: rgba(148, 163, 184, 0.1);
+  --surface-active: rgba(148, 163, 184, 0.16);
+  --field-bg: rgba(6, 11, 20, 0.55);
+
+  --window-bg: linear-gradient(180deg, rgba(22, 31, 47, 0.88), rgba(11, 17, 28, 0.86));
+  --window-border: rgba(148, 163, 184, 0.18);
+  --window-shadow: 0 30px 70px -18px rgba(0, 0, 0, 0.72), 0 12px 28px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --window-inactive-shadow: 0 18px 44px -20px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  --dock-bg: rgba(13, 20, 32, 0.66);
+  --dock-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --launcher-bg: rgba(13, 20, 32, 0.82);
+  --panel-bg: rgba(17, 25, 39, 0.92);
+  --menu-bg: rgba(21, 30, 46, 0.96);
+  --toast-bg: rgba(21, 30, 46, 0.95);
+
+  --app-bg: rgba(9, 14, 23, 0.42);
+  --term-bg: rgba(5, 9, 16, 0.78);
+  --term-text: #d7e2f0;
+
+  --status-bg: rgba(10, 16, 27, 0.62);
+  --sidebar-bg: rgba(8, 13, 22, 0.34);
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px -16px rgba(0, 0, 0, 0.7);
+  --shadow-pop: 0 22px 50px -14px rgba(0, 0, 0, 0.72), 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  --focus-ring: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--accent);
+}
+
+/* ---------- Light theme ---------- */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-base: #f1f5f9;
+  --bg-deep: #e2e8f0;
+  --bg-elevated: #f8fafc;
+  --bg-raised: #ffffff;
+
+  --text-primary: #0f172a;
+  --text-secondary: #43536b;
+  --text-tertiary: #5a6a80;
+  --text-inverse: #ffffff;
+
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --border-bright: rgba(15, 23, 42, 0.22);
+
+  --surface-1: rgba(255, 255, 255, 0.7);
+  --surface-2: rgba(255, 255, 255, 0.58);
+  --surface-3: rgba(241, 245, 249, 0.92);
+  --surface-solid: #ffffff;
+  --surface-hover: rgba(15, 23, 42, 0.055);
+  --surface-active: rgba(15, 23, 42, 0.09);
+  --field-bg: rgba(255, 255, 255, 0.78);
+
+  --window-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(241, 245, 249, 0.88));
+  --window-border: rgba(15, 23, 42, 0.12);
+  --window-shadow: 0 30px 60px -22px rgba(15, 23, 42, 0.36), 0 12px 24px -14px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --window-inactive-shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  --dock-bg: rgba(255, 255, 255, 0.62);
+  --dock-shadow: 0 24px 50px -20px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --launcher-bg: rgba(255, 255, 255, 0.86);
+  --panel-bg: rgba(255, 255, 255, 0.94);
+  --menu-bg: rgba(255, 255, 255, 0.97);
+  --toast-bg: rgba(255, 255, 255, 0.96);
+
+  --app-bg: rgba(255, 255, 255, 0.4);
+  --term-bg: rgba(248, 250, 252, 0.85);
+  --term-text: #1e293b;
+
+  --status-bg: rgba(255, 255, 255, 0.6);
+  --sidebar-bg: rgba(255, 255, 255, 0.3);
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 24px -18px rgba(15, 23, 42, 0.28);
+  --shadow-pop: 0 22px 50px -18px rgba(15, 23, 42, 0.3), 0 4px 12px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --accent-softer: rgba(37, 99, 235, 0.07);
+  --accent-glow: rgba(37, 99, 235, 0.24);
+
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--accent);
+}
+
+/* ---------- Accent palettes ---------- */
+[data-theme="dark"][data-accent="blue"] {
+  --accent: #3b82f6; --accent-strong: #2563eb;
+  --accent-soft: rgba(59, 130, 246, 0.16); --accent-softer: rgba(59, 130, 246, 0.08);
+  --accent-glow: rgba(37, 99, 235, 0.4);
+}
+[data-theme="light"][data-accent="blue"] {
+  --accent: #2563eb; --accent-strong: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.12); --accent-softer: rgba(37, 99, 235, 0.06);
+  --accent-glow: rgba(37, 99, 235, 0.26);
+}
+[data-theme="dark"][data-accent="teal"] {
+  --accent: #2dd4bf; --accent-strong: #14b8a6;
+  --accent-soft: rgba(45, 212, 191, 0.15); --accent-softer: rgba(45, 212, 191, 0.08);
+  --accent-glow: rgba(13, 148, 136, 0.4);
+}
+[data-theme="light"][data-accent="teal"] {
+  --accent: #0d9488; --accent-strong: #0f766e;
+  --accent-soft: rgba(13, 148, 136, 0.12); --accent-softer: rgba(13, 148, 136, 0.06);
+  --accent-glow: rgba(13, 148, 136, 0.24);
+}
+[data-theme="dark"][data-accent="violet"] {
+  --accent: #a78bfa; --accent-strong: #8b5cf6;
+  --accent-soft: rgba(167, 139, 250, 0.16); --accent-softer: rgba(167, 139, 250, 0.08);
+  --accent-glow: rgba(139, 92, 246, 0.4);
+}
+[data-theme="light"][data-accent="violet"] {
+  --accent: #7c3aed; --accent-strong: #6d28d9;
+  --accent-soft: rgba(124, 58, 237, 0.12); --accent-softer: rgba(124, 58, 237, 0.06);
+  --accent-glow: rgba(124, 58, 237, 0.24);
+}
+[data-theme="dark"][data-accent="amber"] {
+  --accent: #fbbf24; --accent-strong: #f59e0b;
+  --accent-soft: rgba(251, 191, 36, 0.15); --accent-softer: rgba(251, 191, 36, 0.08);
+  --accent-glow: rgba(217, 119, 6, 0.38);
+  --accent-contrast: #1f1503;
+}
+[data-theme="light"][data-accent="amber"] {
+  --accent: #d97706; --accent-strong: #b45309;
+  --accent-soft: rgba(217, 119, 6, 0.13); --accent-softer: rgba(217, 119, 6, 0.07);
+  --accent-glow: rgba(217, 119, 6, 0.24);
+}
+[data-theme="dark"][data-accent="crimson"] {
+  --accent: #fb7185; --accent-strong: #f43f5e;
+  --accent-soft: rgba(251, 113, 133, 0.15); --accent-softer: rgba(251, 113, 133, 0.08);
+  --accent-glow: rgba(225, 29, 72, 0.38);
+}
+[data-theme="light"][data-accent="crimson"] {
+  --accent: #e11d48; --accent-strong: #be123c;
+  --accent-soft: rgba(225, 29, 72, 0.12); --accent-softer: rgba(225, 29, 72, 0.06);
+  --accent-glow: rgba(225, 29, 72, 0.24);
+}
+
+/* ---------- Reduced transparency ---------- */
+[data-reduced-transparency="true"] {
+  --surface-1: var(--surface-solid);
+  --surface-2: var(--surface-solid);
+  --surface-3: var(--surface-solid);
+  --window-bg: var(--surface-solid);
+  --dock-bg: var(--surface-solid);
+  --launcher-bg: var(--surface-solid);
+  --panel-bg: var(--surface-solid);
+  --menu-bg: var(--surface-solid);
+  --toast-bg: var(--surface-solid);
+  --status-bg: var(--surface-solid);
+  --term-bg: var(--surface-solid);
+  --app-bg: var(--surface-solid);
+  --blur-glass: 0px;
+}
+[data-reduced-transparency="true"] .window,
+[data-reduced-transparency="true"] .dock,
+[data-reduced-transparency="true"] .statusbar,
+[data-reduced-transparency="true"] .launcher__panel,
+[data-reduced-transparency="true"] .panel,
+[data-reduced-transparency="true"] .context-menu,
+[data-reduced-transparency="true"] .toast,
+[data-reduced-transparency="true"] .dialog__card,
+[data-reduced-transparency="true"] .toasts,
+[data-reduced-transparency="true"] .wallpaper__veil {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

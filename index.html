@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="blue">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Project Horizon — a browser-based simulation of a next-generation desktop. Built with vanilla HTML, CSS and JavaScript.">
+  <meta name="theme-color" content="#0B0F19">
+  <title>Windows 12 · Project Horizon</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%233B82F6'/%3E%3Cstop offset='1' stop-color='%230D9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cg fill='white'%3E%3Crect x='7' y='7' width='7.5' height='7.5' rx='2'/%3E%3Crect x='17.5' y='7' width='7.5' height='7.5' rx='2' opacity='.85'/%3E%3Crect x='7' y='17.5' width='7.5' height='7.5' rx='2' opacity='.85'/%3E%3Crect x='17.5' y='17.5' width='7.5' height='7.5' rx='2' opacity='.7'/%3E%3C/g%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/windows.css">
+  <link rel="stylesheet" href="css/dock.css">
+  <link rel="stylesheet" href="css/launcher.css">
+  <link rel="stylesheet" href="css/panels.css">
+  <link rel="stylesheet" href="css/apps.css">
+
+  <script>
+    // Apply the persisted theme before first paint to avoid a flash of the wrong palette.
+    (function () {
+      try {
+        var prefs = JSON.parse(localStorage.getItem('w12:prefs') || '{}');
+        var theme = prefs.theme || 'dark';
+        if (theme === 'auto' || theme === 'system') {
+          theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+        if (prefs.accent) document.documentElement.dataset.accent = prefs.accent;
+      } catch (e) { /* defaults are fine */ }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Boot splash -->
+  <div class="boot" id="boot" role="status" aria-label="Starting Project Horizon">
+    <div class="boot__mark" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="boot__word">Project <b>Horizon</b></div>
+    <div class="boot__bar"><i id="boot-progress"></i></div>
+    <div class="boot__hint">Preparing your desktop</div>
+  </div>
+
+  <!-- Desktop -->
+  <div class="desktop" id="desktop">
+    <div class="wallpaper" id="wallpaper" aria-hidden="true">
+      <div class="wallpaper__veil"></div>
+    </div>
+
+    <main class="workspace" id="workspace" aria-label="Desktop workspace">
+      <div class="desktop-icons" id="desktop-icons" role="list" aria-label="Desktop shortcuts"></div>
+      <aside class="clock-widget" id="clock-widget" aria-hidden="true">
+        <div class="clock-widget__time" id="widget-time">--:--</div>
+        <div class="clock-widget__date" id="widget-date">—</div>
+        <div class="clock-widget__meta">
+          <span class="clock-widget__dot"></span>
+          <span id="widget-greeting">Welcome back</span>
+        </div>
+      </aside>
+      <div class="window-layer" id="window-layer"></div>
+      <div class="snap-preview" id="snap-preview" hidden></div>
+    </main>
+  </div>
+
+  <!-- Status bar -->
+  <header class="statusbar" id="statusbar">
+    <div class="statusbar__left">
+      <div class="statusbar__app" id="statusbar-app">
+        <span class="statusbar__app-dot" aria-hidden="true"></span>
+        <span class="statusbar__app-name" id="statusbar-app-name">Desktop</span>
+      </div>
+      <div class="statusbar__menus" id="statusbar-menus"></div>
+    </div>
+    <div class="statusbar__center">
+      <button class="live-pill" id="live-pill" type="button" aria-haspopup="dialog" aria-expanded="false">
+        <span class="live-pill__icon" id="live-pill-icon" aria-hidden="true"></span>
+        <span class="live-pill__text" id="live-pill-text">Open launcher</span>
+        <span class="live-pill__chevron" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="statusbar__right">
+      <div class="statusbar__tray" id="statusbar-tray"></div>
+      <button class="statusbar__clock" id="statusbar-clock" type="button" aria-haspopup="dialog" aria-expanded="false">
+        <span class="statusbar__time" id="clock-time">--:--</span>
+        <span class="statusbar__day" id="clock-date">—</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Dock -->
+  <nav class="dock" id="dock" aria-label="Dock"></nav>
+
+  <!-- Start launcher -->
+  <section class="launcher" id="start-launcher" aria-label="Start launcher" hidden></section>
+
+  <!-- Floating panels and context menus mount here -->
+  <div id="overlay-layer"></div>
+  <div id="popover-layer"></div>
+
+  <!-- Notifications -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="false"></div>
+  <div class="sr-only" id="live-region" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript">Project Horizon needs JavaScript enabled.</div>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

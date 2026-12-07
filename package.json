@@ -1,0 +1,11 @@
+{
+  "name": "project-horizon",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "description": "Windows 12 — Project Horizon, a browser-based desktop simulation.",
+  "scripts": {
+    "start": "python -m http.server 8080",
+    "serve": "npx --yes serve . -l 8080"
+  }
+}
